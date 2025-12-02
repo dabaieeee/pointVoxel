@@ -26,19 +26,24 @@ def prepare_label(data_dir, output_dir):
         'board': 12
     }
 
+    # 遍历所有区域（Area_1 到 Area_6）
     for area in os.listdir(data_dir):
         path_area = os.path.join(data_dir, area)
         if not os.path.isdir(path_area):
             continue
 
         path_dir_rooms = os.listdir(path_area)
+        # 遍历每个房间
         for room in path_dir_rooms:
+            # 获取房间的标注文件路径
             path_annotations = os.path.join(data_dir, area, room, 'Annotations')
+            # 如果标注文件路径不存在，则跳过
             if not os.path.isdir(path_annotations):
                 continue
 
             print(path_annotations)
             path_prepare_label = os.path.join(output_dir, area, room)
+            # 跳过已处理房间（存在 .labels 标记文件）
             if os.path.exists(os.path.join(path_prepare_label, '.labels')):
                 print(f'{path_prepare_label} already processed, skipping')
                 continue

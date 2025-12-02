@@ -221,8 +221,11 @@ def main():
     loaders = {}
     for split in dataset:
         loaders[split] = DataLoader(
-            dataset[split], shuffle=(split == 'train'), batch_size=configs.train.batch_size,
-            num_workers=configs.data.num_workers, pin_memory=True,
+            dataset[split], 
+            shuffle=(split == 'train'), 
+            batch_size=configs.train.batch_size,
+            num_workers=configs.data.num_workers, 
+            pin_memory=True,
             worker_init_fn=lambda worker_id: np.random.seed(seed + worker_id)
         )
 
